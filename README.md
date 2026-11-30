@@ -180,4 +180,3 @@ Proyek ini open-source di bawah [MIT](LICENSE). Kredit, source license, dan copy
 
 ## 🔐 Keamanan
 `.env` masuk `.gitignore`. Jika token pernah ter-upload, revoke segera di dashboard provider lalu buat token baru. Jangan kirim token ke Discord, issue, atau README.
-# AI-KANOJO-DISCORD
