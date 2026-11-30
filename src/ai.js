@@ -238,7 +238,7 @@ async function callXKiro({ messages, imagePayload, isVoice = false }) {
   if (!apiKey) throw new Error('XKIRO_API_KEY is not configured');
   const client = new OpenAI({
     apiKey,
-    baseURL: 'https://api.xkiro.com/v1',
+    baseURL: config.XKIRO_BASE_URL,
     timeout: config.AI_TIMEOUT_MS,
     defaultHeaders: {
       'HTTP-Referer': 'https://github.com/myzert/AI-KANOJO-DISCORD',

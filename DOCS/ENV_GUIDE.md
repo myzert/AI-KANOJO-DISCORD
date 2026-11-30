@@ -49,7 +49,31 @@ Dokumen ini memuat daftar lengkap tautan resmi, langkah pendaftaran, dan tips un
 - **ELEVENLABS_API_KEY**: TTS premium opsional. Edge-TTS tidak perlu key.
 - **VTS settings**: opsional untuk menggerakkan avatar Live2D.
 
-Provider AI tidak harus diisi semua. Isi Discord token dan minimal satu API key AI. xKiro memakai endpoint `https://api.xkiro.com/v1`.
+Provider AI tidak harus diisi semua. Isi Discord token dan minimal satu API key AI. xKiro memakai endpoint `https://api.xkiro.com/v1` melalui `XKIRO_BASE_URL`.
+
+## ⚡ Setup tercepat
+
+```bash
+cd AI-KANOJO-DISCORD
+npm install
+cp .env.example .env
+```
+
+Isi tiga nilai ini:
+
+```env
+DISCORD_TOKEN=token_bot_discord
+AI_PROVIDER=xkiro
+XKIRO_API_KEY=key_xkiro
+```
+
+Lalu jalankan:
+
+```bash
+npm start
+```
+
+Tidak perlu mengisi semua provider. Tambahkan provider lain hanya jika ingin fallback.
 
 ---
 

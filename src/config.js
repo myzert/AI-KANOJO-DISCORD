@@ -52,6 +52,7 @@ module.exports = {
   XKIRO_API_KEYS: xkiroKeys,
   XKIRO_API_KEY: xkiroKeys[0] || '',
   XKIRO_MODEL: process.env.XKIRO_MODEL || 'deepseek/deepseek-v4.1-flash',
+  XKIRO_BASE_URL: process.env.XKIRO_BASE_URL || 'https://api.xkiro.com/v1',
 
   // Custom Backup OpenAI-Compatible Endpoint
   BACKUP_API_URL: process.env.BACKUP_API_URL || '',

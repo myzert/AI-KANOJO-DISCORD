@@ -91,6 +91,17 @@ nano .env
 
 Isi `DISCORD_TOKEN` dan minimal satu provider AI. `edge-tts` tidak perlu API key.
 
+### Setup xKiro cepat
+
+```env
+AI_PROVIDER=xkiro
+XKIRO_API_KEY=isi_key_dari_dashboard_xkiro
+XKIRO_BASE_URL=https://api.xkiro.com/v1
+XKIRO_MODEL=deepseek/deepseek-v4.1-flash
+```
+
+Ambil key di [xKiro API Keys](https://xkiro.com/dashboard/api/keys). Domain API sudah tersedia di `.env.example`; biasanya tidak perlu diubah.
+
 ---
 
 ## 🚀 Menjalankan Bot
