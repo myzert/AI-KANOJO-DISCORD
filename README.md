@@ -23,7 +23,7 @@ Semua link resmi, fungsi alat, dan panduan mendapatkan key tersedia di [DOCS/ENV
 
 - Komunitas dan bantuan: [Discord MyZert](https://discord.gg/2Kt2FFbpMg)
 - Dukungan proyek: [Sociabuzz MyZert](https://sociabuzz.com/myzert/tribe)
-- Source code: [GitHub](https://github.com/)
+- Source code: [GitHub](https://github.com/myzert/AI-KANOJO-DISCORD)
 - Runtime JavaScript: [Node.js](https://nodejs.org/)
 - Android terminal: [Termux](https://termux.dev/)
 
@@ -60,8 +60,8 @@ Semua link resmi, fungsi alat, dan panduan mendapatkan key tersedia di [DOCS/ENV
 
 ### 1. Kloning Repositori & Install Dependencies
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-cd kanojo-ai
+git clone https://github.com/myzert/AI-KANOJO-DISCORD.git
+cd AI-KANOJO-DISCORD
 npm install
 ```
 

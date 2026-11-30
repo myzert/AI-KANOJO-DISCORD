@@ -11,6 +11,7 @@
   "author": "MyZert",
   "license": "MIT",
   "type": "commonjs",
+  "engines": { "node": ">=20" },
   "dependencies": {
     "@discordjs/voice": "^0.19.2",
     "@snazzah/davey": "^0.2.0",

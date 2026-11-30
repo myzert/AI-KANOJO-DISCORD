@@ -14,6 +14,7 @@ const keyIndices = {
   openai: 0,
   deepseek: 0,
   openrouter: 0,
+  xkiro: 0,
 };
 
 function getNextKey(provider, keysArray, singleKey) {
@@ -57,7 +58,7 @@ async function callGroq({ messages, imagePayload, isVoice = false }) {
   const apiKey = getNextKey('groq', config.GROQ_API_KEYS, config.GROQ_API_KEY);
   if (!apiKey) throw new Error('GROQ_API_KEY is not configured');
 
-  const client = new Groq({ apiKey });
+  const client = new Groq({ apiKey, timeout: config.AI_TIMEOUT_MS });
   const model = imagePayload ? config.GROQ_VISION_MODEL : config.GROQ_MODEL;
 
   let formattedMessages = [...messages];
@@ -99,7 +100,7 @@ async function callGemini({ messages, imagePayload, isVoice = false }) {
   // Use Gemini's official OpenAI-compatible endpoint
   const client = new OpenAI({
     apiKey,
-    baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
+    baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/', timeout: config.AI_TIMEOUT_MS,
   });
 
   let formattedMessages = [...messages];
@@ -137,7 +138,7 @@ async function callOpenAI({ messages, imagePayload, isVoice = false }) {
   const apiKey = getNextKey('openai', config.OPENAI_API_KEYS, config.OPENAI_API_KEY);
   if (!apiKey) throw new Error('OPENAI_API_KEY is not configured');
 
-  const client = new OpenAI({ apiKey });
+  const client = new OpenAI({ apiKey, timeout: config.AI_TIMEOUT_MS });
   let formattedMessages = [...messages];
   if (imagePayload) {
     const lastUserIdx = formattedMessages.map(m => m.role).lastIndexOf('user');
@@ -175,7 +176,7 @@ async function callDeepSeek({ messages, isVoice = false }) {
 
   const client = new OpenAI({
     apiKey,
-    baseURL: 'https://api.deepseek.com/v1',
+    baseURL: 'https://api.deepseek.com/v1', timeout: config.AI_TIMEOUT_MS,
   });
 
   const completion = await client.chat.completions.create({
@@ -197,10 +198,10 @@ async function callOpenRouter({ messages, imagePayload, isVoice = false }) {
 
   const client = new OpenAI({
     apiKey,
-    baseURL: 'https://openrouter.ai/api/v1',
+    baseURL: 'https://openrouter.ai/api/v1', timeout: config.AI_TIMEOUT_MS,
     defaultHeaders: {
-      'HTTP-Referer': 'https://github.com/kanojo-ai',
-      'X-Title': 'Kanojo AI',
+      'HTTP-Referer': 'https://github.com/myzert/AI-KANOJO-DISCORD',
+      'X-Title': 'Kanojo AI - MyZert',
     },
   });
 
@@ -230,6 +231,38 @@ async function callOpenRouter({ messages, imagePayload, isVoice = false }) {
   });
 
   return completion.choices[0]?.message?.content || '';
+}
+
+async function callXKiro({ messages, imagePayload, isVoice = false }) {
+  const apiKey = getNextKey('xkiro', config.XKIRO_API_KEYS, config.XKIRO_API_KEY);
+  if (!apiKey) throw new Error('XKIRO_API_KEY is not configured');
+  const client = new OpenAI({
+    apiKey,
+    baseURL: 'https://api.xkiro.com/v1',
+    timeout: config.AI_TIMEOUT_MS,
+    defaultHeaders: {
+      'HTTP-Referer': 'https://github.com/myzert/AI-KANOJO-DISCORD',
+      'X-Title': 'Kanojo AI - MyZert',
+    },
+  });
+  const formattedMessages = imagePayload ? addImage(messages, imagePayload) : messages;
+  const completion = await client.chat.completions.create({
+    model: config.XKIRO_MODEL,
+    messages: formattedMessages,
+    temperature: 0.8,
+    max_tokens: isVoice ? 200 : 800,
+  });
+  return completion.choices[0]?.message?.content || '';
+}
+
+function addImage(messages, imagePayload) {
+  const result = [...messages];
+  const index = result.map(m => m.role).lastIndexOf('user');
+  if (index !== -1) result[index] = { role: 'user', content: [
+    { type: 'text', text: result[index].content },
+    { type: 'image_url', image_url: { url: imagePayload.dataUrl } },
+  ] };
+  return result;
 }
 
 /**
@@ -269,6 +302,7 @@ async function dispatchWithFallback(options) {
     'openai',
     'openrouter',
     'deepseek',
+    'xkiro',
     'backup',
   ];
 
@@ -295,6 +329,9 @@ async function dispatchWithFallback(options) {
         if (!options.imagePayload) {
           return { text: await callDeepSeek(options), provider: 'deepseek' };
         }
+      }
+      if (provider === 'xkiro' && (config.XKIRO_API_KEY || config.XKIRO_API_KEYS.length)) {
+        return { text: await callXKiro(options), provider: 'xkiro' };
       }
       if (provider === 'backup' && config.BACKUP_API_URL) {
         if (!options.imagePayload) {

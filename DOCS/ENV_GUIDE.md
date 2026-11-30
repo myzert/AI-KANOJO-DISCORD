@@ -14,6 +14,7 @@ Dokumen ini memuat daftar lengkap tautan resmi, langkah pendaftaran, dan tips un
 | **OpenAI** | LLM (GPT-4o, Whisper) | Berbayar (Pay-per-use) | [OpenAI API Keys](https://platform.openai.com/api-keys) |
 | **DeepSeek** | LLM Reasoning Hemat | Berbayar Sangat Murah | [DeepSeek Platform](https://platform.deepseek.com/api_keys) |
 | **OpenRouter** | Akses Multi-Model (Claude, Llama, Qwen) | Tersedia Model Gratis & Berbayar | [OpenRouter Keys](https://openrouter.ai/keys) |
+| **xKiro** | Gateway OpenAI-compatible, banyak model | Free dan berbayar sesuai akun | [xKiro API Keys](https://xkiro.com/dashboard/api/keys) |
 | **ElevenLabs** | TTS Voice Ultra-Realistis | Gratis 10.000 karakter/bln | [ElevenLabs](https://elevenlabs.io/) |
 | **Microsoft Edge-TTS**| TTS Alami Multi-Bahasa | **100% Gratis Tanpa API Key** | *Sudah langsung aktif di bot!* |
 
@@ -32,6 +33,7 @@ Dokumen ini memuat daftar lengkap tautan resmi, langkah pendaftaran, dan tips un
 | OpenAI Platform | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | GPT dan Whisper |
 | DeepSeek Platform | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) | AI reasoning dan chat |
 | OpenRouter | [openrouter.ai/keys](https://openrouter.ai/keys) | Banyak model melalui satu API |
+| xKiro API Docs | [docs.xkiro.com/api/overview](https://docs.xkiro.com/api/overview) | Gateway model AI OpenAI-compatible |
 | ElevenLabs | [elevenlabs.io](https://elevenlabs.io/) | TTS suara natural tambahan |
 | VTube Studio | [denchisoft.com](https://denchisoft.com/) | Integrasi model Live2D |
 
@@ -43,10 +45,11 @@ Dokumen ini memuat daftar lengkap tautan resmi, langkah pendaftaran, dan tips un
 - **OPENAI_API_KEY**: provider alternatif berbayar.
 - **DEEPSEEK_API_KEY**: provider chat/reasoning alternatif.
 - **OPENROUTER_API_KEY**: akses banyak model dari satu endpoint.
+- **XKIRO_API_KEY**: akses gateway xKiro memakai format OpenAI-compatible. Buat key dari dashboard xKiro, bukan memakai password akun.
 - **ELEVENLABS_API_KEY**: TTS premium opsional. Edge-TTS tidak perlu key.
 - **VTS settings**: opsional untuk menggerakkan avatar Live2D.
 
-Provider AI tidak harus diisi semua. Isi Discord token dan minimal satu API key AI.
+Provider AI tidak harus diisi semua. Isi Discord token dan minimal satu API key AI. xKiro memakai endpoint `https://api.xkiro.com/v1`.
 
 ---
 

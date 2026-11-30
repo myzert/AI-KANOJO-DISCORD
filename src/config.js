@@ -17,6 +17,7 @@ const geminiKeys = parseKeys(process.env.GEMINI_API_KEYS, process.env.GEMINI_API
 const openaiKeys = parseKeys(process.env.OPENAI_API_KEYS, process.env.OPENAI_API_KEY);
 const deepseekKeys = parseKeys(process.env.DEEPSEEK_API_KEYS, process.env.DEEPSEEK_API_KEY);
 const openrouterKeys = parseKeys(process.env.OPENROUTER_API_KEYS, process.env.OPENROUTER_API_KEY);
+const xkiroKeys = parseKeys(process.env.XKIRO_API_KEYS, process.env.XKIRO_API_KEY);
 
 module.exports = {
   // App & Bot Profile
@@ -48,10 +49,15 @@ module.exports = {
   OPENROUTER_API_KEY: openrouterKeys[0] || '',
   OPENROUTER_MODEL: process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.3-70b-instruct',
 
+  XKIRO_API_KEYS: xkiroKeys,
+  XKIRO_API_KEY: xkiroKeys[0] || '',
+  XKIRO_MODEL: process.env.XKIRO_MODEL || 'deepseek/deepseek-v4.1-flash',
+
   // Custom Backup OpenAI-Compatible Endpoint
   BACKUP_API_URL: process.env.BACKUP_API_URL || '',
   BACKUP_API_KEY: process.env.BACKUP_API_KEY || '',
   BACKUP_MODEL: process.env.BACKUP_MODEL || 'gpt-3.5-turbo',
+  AI_TIMEOUT_MS: Number.parseInt(process.env.AI_TIMEOUT_MS || '30000', 10),
 
   // Personality & Language
   AI_PERSONA: process.env.AI_PERSONA || 'default', // 'default', 'yuri', 'tsundere', 'kuudere', 'maid', 'assistant', 'custom'
