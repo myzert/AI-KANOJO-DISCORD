@@ -63,7 +63,7 @@ module.exports = {
   // Personality & Language
   AI_PERSONA: process.env.AI_PERSONA || 'default', // 'default', 'yuri', 'tsundere', 'kuudere', 'maid', 'assistant', 'custom'
   AI_PERSONALITY: process.env.AI_PERSONALITY || '', // Custom personality from .env
-  DEFAULT_LANGUAGE: (process.env.DEFAULT_LANGUAGE || 'auto').toLowerCase(), // 'auto', 'id', 'en', 'jp'
+  DEFAULT_LANGUAGE: (process.env.DEFAULT_LANGUAGE || 'en').toLowerCase(), // 'auto', 'id', 'en', 'jp'
 
   // Voice & TTS Settings
   TTS_PROVIDER: (process.env.TTS_PROVIDER || 'edge-tts').toLowerCase(), // 'edge-tts', 'elevenlabs'

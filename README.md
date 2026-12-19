@@ -56,51 +56,44 @@ Semua link resmi, fungsi alat, dan panduan mendapatkan key tersedia di [DOCS/ENV
 
 ---
 
-## 🛠️ Persiapan & Instalasi
+## 🛠️ Setup & Installation
 
-### 1. Kloning Repositori & Install Dependencies
+### 1. Clone the Repository & Install Dependencies
 ```bash
 git clone https://github.com/myzert/AI-KANOJO-DISCORD.git
 cd AI-KANOJO-DISCORD
 npm install
 ```
 
-Ganti `USERNAME/REPOSITORY` dengan URL GitHub proyek. Jangan commit token.
+Never commit credentials or share your `.env` file.
 
-> **Catatan untuk Pengguna Android Termux**:
-> Pastikan paket pendukung sudah terpasang:
+> **Android Termux users:** install the required packages:
 > ```bash
 > pkg update && pkg install nodejs ffmpeg python
 > ```
 
-### 2. Konfigurasi Environment (`.env`)
-Salin file template `.env.example`:
-```bash
-cp .env.example .env
-```
-Buka file `.env` dengan editor teks favorit Anda (contoh: `nano .env`) dan masukkan token Anda.
+### 2. Generate `.env` Automatically
 
-> 💡 **Panduan Lengkap Mendapatkan API Key**:
-> Baca [DOCS/ENV_GUIDE.md](DOCS/ENV_GUIDE.md) untuk tautan resmi dan cara mendapatkan API key dari Discord, Groq, Google Gemini, OpenRouter, dll.
+Run the setup wizard:
 
-Minimal konfigurasi yang diperlukan:
 ```bash
-cp .env.example .env
-nano .env
+npm run setup
 ```
 
-Isi `DISCORD_TOKEN` dan minimal satu provider AI. `edge-tts` tidak perlu API key.
+It asks for your Discord token, AI provider and API key, and the bot's default language. It prints official credential links during setup. Choose English (`en`), Indonesian (`id`), Japanese (`jp`), or automatic detection (`auto`). You can change `DEFAULT_LANGUAGE` in `.env` at any time.
 
-### Setup xKiro cepat
+The wizard creates `.env` with restricted file permissions and will not overwrite an existing file. For manual setup, copy `.env.example` to `.env`. See the [Environment Setup Guide](DOCS/ENV_GUIDE.md) for provider links and instructions.
+
+### Quick xKiro Setup
 
 ```env
 AI_PROVIDER=xkiro
-XKIRO_API_KEY=isi_key_dari_dashboard_xkiro
+XKIRO_API_KEY=your_xkiro_key
 XKIRO_BASE_URL=https://api.xkiro.com/v1
 XKIRO_MODEL=deepseek/deepseek-v4.1-flash
 ```
 
-Ambil key di [xKiro API Keys](https://xkiro.com/dashboard/api/keys). Domain API sudah tersedia di `.env.example`; biasanya tidak perlu diubah.
+Get a key from [xKiro API Keys](https://xkiro.com/dashboard/api/keys). The API endpoint is already set in `.env.example`.
 
 ---
 

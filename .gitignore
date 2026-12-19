@@ -1,6 +1,15 @@
 # Environment variables (NEVER COMMIT SENSITIVE SECRETS TO PUBLIC GITHUB)
 .env
-*.env.local
+.env.*
+!.env.example
+
+# Private keys and local credential files
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
 
 # Dependency directories
 node_modules/

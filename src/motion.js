@@ -32,7 +32,7 @@ function initMotionEngine() {
           console.log('[Motion Engine] VTS Authenticated successfully!');
         } else if (data.messageType === 'AuthenticationTokenResponse') {
           vtsToken = data.data.authenticationToken;
-          console.log(`[Motion Engine] Received VTS Token: ${vtsToken}`);
+          console.log('[Motion Engine] Received VTS authentication token.');
         }
       } catch {}
     };

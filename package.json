@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/index.js",
-    "cli": "node src/cli.js"
+    "cli": "node src/cli.js",
+    "setup": "bash ./setup-env.sh"
   },
   "keywords": ["discord-bot", "ai", "voice", "vision", "tts", "multilingual"],
   "author": "MyZert",
