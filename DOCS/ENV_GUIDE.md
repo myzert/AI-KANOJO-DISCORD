@@ -7,7 +7,7 @@ npm install
 npm run setup
 ```
 
-The wizard asks for a Discord bot token, AI chat provider, voice input/output options, and a default reply language. It prints the official key pages below as part of setup. It creates a complete `.env` with private file permissions and will not overwrite an existing file.
+The wizard reads `.env.example` as its template, fills in the values you provide, and preserves the template's remaining settings. It asks for a Discord bot token, AI chat provider, voice input/output options, and a default reply language. It prints the official key pages below as part of setup, creates `.env` with private file permissions, and will not overwrite an existing file.
 
 ## Official credential pages
 
