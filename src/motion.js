@@ -22,7 +22,8 @@ function initMotionEngine() {
     vtsSocket.onopen = () => {
       console.log('[Motion Engine] Connected to VTube Studio!');
       vtsConnected = true;
-      authenticateVTS();
+      if (vtsToken) authenticateVTS();
+      else requestVTSToken();
     };
 
     vtsSocket.onmessage = (event) => {
@@ -33,6 +34,7 @@ function initMotionEngine() {
         } else if (data.messageType === 'AuthenticationTokenResponse') {
           vtsToken = data.data.authenticationToken;
           console.log('[Motion Engine] Received VTS authentication token.');
+          authenticateVTS();
         }
       } catch {}
     };
@@ -66,6 +68,21 @@ function authenticateVTS() {
     },
   };
   vtsSocket.send(JSON.stringify(authReq));
+}
+
+function requestVTSToken() {
+  if (!vtsSocket || vtsSocket.readyState !== 1) return;
+
+  vtsSocket.send(JSON.stringify({
+    apiName: 'VTubeStudioPublicAPI',
+    apiVersion: '1.0',
+    requestID: 'AuthTokenRequest',
+    messageType: 'AuthenticationTokenRequest',
+    data: {
+      pluginName: 'Kanojo AI',
+      pluginDeveloper: 'OpenSource',
+    },
+  }));
 }
 
 /**

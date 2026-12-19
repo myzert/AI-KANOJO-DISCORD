@@ -7,14 +7,14 @@ npm install
 npm run setup
 ```
 
-The wizard asks for a Discord bot token, one AI provider key, and a default reply language. It prints the official key pages below as part of setup. It creates `.env` with private file permissions and will not overwrite an existing file.
+The wizard asks for a Discord bot token, AI chat provider, voice input/output options, and a default reply language. It prints the official key pages below as part of setup. It creates a complete `.env` with private file permissions and will not overwrite an existing file.
 
 ## Official credential pages
 
 | Service | Used for | Create credentials |
 | --- | --- | --- |
 | Discord | Bot login token | [Discord Developer Portal](https://discord.com/developers/applications) |
-| Groq | Chat and speech recognition | [Groq API Keys](https://console.groq.com/keys) |
+| Groq | Chat, image analysis, and Whisper speech-to-text | [Groq API Keys](https://console.groq.com/keys) |
 | Google Gemini | Chat and image analysis | [Google AI Studio](https://aistudio.google.com/app/apikey) |
 | OpenAI | Chat and speech recognition | [OpenAI API Keys](https://platform.openai.com/api-keys) |
 | DeepSeek | Chat | [DeepSeek API Keys](https://platform.deepseek.com/api_keys) |
@@ -22,7 +22,7 @@ The wizard asks for a Discord bot token, one AI provider key, and a default repl
 | xKiro | OpenAI-compatible AI gateway | [xKiro API Keys](https://xkiro.com/dashboard/api/keys) |
 | ElevenLabs | Optional premium text-to-speech | [ElevenLabs](https://elevenlabs.io/) |
 
-Edge-TTS is enabled by default and does not require an API key. ElevenLabs is optional.
+Groq handles chat, image analysis, and Whisper speech-to-text. **Groq does not provide speech output in this application.** Speech output uses free Edge-TTS by default. ElevenLabs can be selected as the primary text-to-speech service and Edge-TTS remains its fallback; an ElevenLabs key is optional if you use Edge-TTS.
 
 ## Create and invite a Discord bot
 
@@ -33,7 +33,9 @@ Edge-TTS is enabled by default and does not require an API key. ElevenLabs is op
 
 ## Choose a provider
 
-The bot needs one Discord token and at least one AI provider key. Choose a provider in the setup wizard and create its key from the official link above. The wizard saves the key under the matching setting (`GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY`, or `XKIRO_API_KEY`). You can add other provider keys to `.env` later for fallback use.
+The bot needs one Discord token and at least one AI provider key. Choose a provider in the setup wizard and create its key from the official link above. The wizard saves the key under the matching setting (`GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY`, or `XKIRO_API_KEY`). Optional provider keys can be added during setup or later for chat fallback. Comma-separated `*_API_KEYS` variables are also available for key rotation.
+
+Voice input first uses Groq Whisper when a Groq key is configured, then OpenAI Whisper when an OpenAI key is configured, and finally the free Google Web Speech fallback. If you choose a provider other than Groq, the wizard offers to configure a separate Groq key for voice input.
 
 For xKiro, the default API endpoint is `https://api.xkiro.com/v1`; you usually do not need to change `XKIRO_BASE_URL`.
 
@@ -49,6 +51,15 @@ The wizard lets you choose the bot's default reply language:
 | `auto` | Detect the conversation language |
 
 Change `DEFAULT_LANGUAGE` in `.env` whenever you want. Users can also switch language with the bot's `/mode` command.
+
+## Optional settings
+
+- **Custom backup endpoint:** The wizard can configure an OpenAI-compatible Chat Completions URL, model, and optional key. This provider is used for text chat fallback.
+- **VTube Studio:** The wizard can enable the local WebSocket connection and set its host and port. VTube Studio must be running on the machine or network host that the bot can reach.
+- **Bot profile:** The wizard also lets you set the display name, command prefix, and optional Discord owner ID.
+- **Android TV:** `ANDROID_TV_IP` can be edited in `.env` to point to an ADB-enabled TV or set-top box. This integration requires ADB on the host.
+
+Model names, voice names, timeout, persona, and other advanced options are included in the generated `.env` and can be edited there. See `.env.example` for their defaults.
 
 ## Manual setup
 

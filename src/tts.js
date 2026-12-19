@@ -148,22 +148,23 @@ async function generateTTS(text, outputPath, options = {}) {
 
   console.log(`[TTS Engine] Synthesizing speech (Lang: ${lang}, Voice: ${edgeVoice})...`);
 
-  // 1. Edge-TTS (Primary Free & Fast)
-  try {
-    await synthesizeEdgeTTS(text, outputPath, edgeVoice);
-    return outputPath;
-  } catch (edgeErr) {
-    console.warn(`[TTS Edge-TTS Notice]: ${edgeErr.message}. Trying fallback...`);
-  }
+  const providers = config.TTS_PROVIDER === 'elevenlabs'
+    ? ['elevenlabs', 'edge-tts']
+    : ['edge-tts', 'elevenlabs'];
 
-  // 2. ElevenLabs Fallback (if key is set)
-  if (config.ELEVENLABS_API_KEY) {
+  for (const provider of providers) {
     try {
-      console.log(`[TTS Fallback] Using ElevenLabs...`);
-      await synthesizeElevenLabs(text, outputPath, elevenVoice);
+      if (provider === 'elevenlabs') {
+        if (!config.ELEVENLABS_API_KEY) continue;
+        console.log('[TTS] Using ElevenLabs...');
+        await synthesizeElevenLabs(text, outputPath, elevenVoice);
+      } else {
+        console.log('[TTS] Using Edge-TTS...');
+        await synthesizeEdgeTTS(text, outputPath, edgeVoice);
+      }
       return outputPath;
-    } catch (elevenErr) {
-      console.warn(`[TTS ElevenLabs Error]: ${elevenErr.message}`);
+    } catch (providerErr) {
+      console.warn(`[TTS ${provider} Notice]: ${providerErr.message}. Trying fallback...`);
     }
   }
 

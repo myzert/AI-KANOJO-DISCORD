@@ -37,7 +37,7 @@ Semua link resmi, fungsi alat, dan panduan mendapatkan key tersedia di [DOCS/ENV
 6. **Voice Channel Real-Time**: Berbicara langsung dua arah di Voice Channel Discord dengan latensi rendah (<300ms via Groq Whisper).
 7. **Vision & Analisis Gambar**: Mengirim gambar atau foto ke chat akan langsung dianalisis oleh model multimodal (Gemini / GPT-4o / Groq Vision).
 8. **Deteksi Emosi & Gerakan (Live2D / VTube Studio)**: Mendeteksi tag emosi (*happy, blush, surprised, angry, dll.*) dan dapat memicu ekspresi avatar Live2D di VTube Studio via WebSocket!
-9. **Multi-Language TTS Gratis (Edge-TTS)**: Suara jernih dan manis tanpa biaya langganan, dengan opsi fallback ke ElevenLabs.
+9. **Multi-Language TTS**: Edge-TTS gratis sebagai default, atau ElevenLabs sebagai pilihan utama dengan fallback ke Edge-TTS.
 10. **Multi-App Ready**: Bisa dijalankan sebagai Bot Discord lengkap maupun melalui terminal interaktif (**Interactive CLI Mode**).
 
 ---
@@ -80,7 +80,7 @@ Run the setup wizard:
 npm run setup
 ```
 
-It asks for your Discord token, AI provider and API key, and the bot's default language. It prints official credential links during setup. Choose English (`en`), Indonesian (`id`), Japanese (`jp`), or automatic detection (`auto`). You can change `DEFAULT_LANGUAGE` in `.env` at any time.
+It asks for your Discord token, AI provider and API key, voice input/output options, and the bot's default language. It prints official credential links during setup. Groq provides chat and Whisper speech-to-text; speech output uses Edge-TTS or optional ElevenLabs. Choose English (`en`), Indonesian (`id`), Japanese (`jp`), or automatic detection (`auto`). You can change `DEFAULT_LANGUAGE` in `.env` at any time.
 
 The wizard creates `.env` with restricted file permissions and will not overwrite an existing file. For manual setup, copy `.env.example` to `.env`. See the [Environment Setup Guide](DOCS/ENV_GUIDE.md) for provider links and instructions.
 
